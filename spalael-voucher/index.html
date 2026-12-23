@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타깃영업팀 관리 예약권</title>
+<meta name="description" content="스파라엘 몬드리안호텔점 바이 바디튠 · 70분 수기/아로마 관리 · 2027.12.23까지">
+<meta name="theme-color" content="#1B261E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="타깃영업팀">
+<meta property="og:title" content="타깃영업팀 관리 예약권">
+<meta property="og:description" content="스파라엘 몬드리안호텔점 바이 바디튠 · 70분 수기/아로마 관리 · 2027.12.23까지">
+<meta property="og:url" content="https://jinyunseon-bot.github.io/SNS-trend-dashboard/spalael-voucher/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="타깃영업팀 관리 예약권">
+<meta name="twitter:description" content="스파라엘 몬드리안호텔점 바이 바디튠 · 70분 수기/아로마 관리 · 2027.12.23까지">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Barlow+Condensed:wght@400;500;600;700&display=swap">
+<style>
+  /*
+    Look exploration (own-look):
+    1. Deep forest-green Mondrian hotel spa key-card folio with warm brass foil linework
+    2. Soft frosted apothecary oil glass bottle label on sage stone
+    3. Crisp cotton towel band wrap with botanical herb sprig
+    Chosen: Deep forest-green & brass spa voucher folio (SPA LAEL by BODYTUNE aesthetic)
+    - Ground: deep cypress olive (#1B261E) with subtle botanical shadow
+    - Voucher sheet: warm ivory parchment (#F7F4EC) with brushed brass hairline (#C2A875)
+    - Dark mode follows the same folio with lights dimmed (#131B15 ground, #1E2921 card)
+  */
+
+  :root {
+    --ground: #1B261E;
+    --ground-accent: #243328;
+    --sheet: #F7F4EC;
+    --sheet-subtle: #EFEAE0;
+    --sheet-elevated: #FCFBF7;
+    --ink: #1D261F;
+    --ink-muted: #525E54;
+    --ink-soft: #6C776D;
+    --forest: #243929;
+    --forest-deep: #18271B;
+    --brass: #B5955D;
+    --brass-soft: #D6C39A;
+    --border: rgba(36, 57, 41, 0.14);
+    --border-strong: rgba(36, 57, 41, 0.28);
+    --badge-bg: #263A2A;
+    --badge-ink: #F5F1E8;
+    --shadow-card: 0 24px 60px rgba(8, 13, 9, 0.45), 0 4px 16px rgba(8, 13, 9, 0.25);
+    --on-ground: #EFECE3;
+    --on-ground-muted: #B6C0B6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #121813;
+      --ground-accent: #1B241D;
+      --sheet: #1D2620;
+      --sheet-subtle: #243028;
+      --sheet-elevated: #28352C;
+      --ink: #F2EFE7;
+      --ink-muted: #C2CBC2;
+      --ink-soft: #9CA79D;
+      --forest: #D5C093;
+      --forest-deep: #E5D4AE;
+      --brass: #C8AB72;
+      --brass-soft: rgba(200, 171, 114, 0.4);
+      --border: rgba(213, 192, 147, 0.16);
+      --border-strong: rgba(213, 192, 147, 0.34);
+      --badge-bg: #C8AB72;
+      --badge-ink: #161E18;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --on-ground: #EDE9DF;
+      --on-ground-muted: #A6B0A7;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(181, 149, 93, 0.16), transparent 42%),
+      radial-gradient(circle at 12% 92%, rgba(74, 107, 79, 0.24), transparent 48%),
+      linear-gradient(165deg, var(--ground-accent) 0%, var(--ground) 58%, #121A14 100%);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .folio-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 4px 4px 0;
+    color: var(--on-ground);
+  }
+
+  .venue-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .venue-brand svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .venue-brand-name {
+    font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--forest-deep);
+    line-height: 1.1;
+  }
+
+  .venue-brand-sub {
+    display: block;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    margin-top: 1px;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .brand-wordmark {
+    font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--on-ground);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    display: block;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--on-ground-muted);
+    margin-top: 2px;
+  }
+
+  .validity-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-ground);
+    border: 1px solid rgba(214, 195, 154, 0.45);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .voucher {
+    position: relative;
+    background: var(--sheet);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--brass-soft);
+    overflow: hidden;
+  }
+
+  .voucher::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 15px;
+    border: 1px solid rgba(181, 149, 93, 0.34);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .botanical-bg {
+    position: absolute;
+    top: -12px;
+    right: -18px;
+    width: 190px;
+    height: 190px;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .voucher-inner {
+    position: relative;
+    z-index: 2;
+    padding: 32px 24px 28px;
+  }
+
+  .voucher-head {
+    text-align: center;
+    padding-bottom: 22px;
+  }
+
+  .voucher-title {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest-deep);
+    line-height: 1.3;
+  }
+
+  .voucher-venue {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .voucher-summary {
+    margin: 18px auto 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--sheet-subtle);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--forest-deep);
+  }
+
+  .summary-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--brass);
+  }
+
+  .perforation {
+    position: relative;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    margin: 0 -24px;
+  }
+
+  .perforation::before {
+    content: '';
+    width: 100%;
+    border-top: 1.5px dashed rgba(181, 149, 93, 0.55);
+  }
+
+  .notch {
+    position: absolute;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ground);
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+
+  .notch-left { left: -12px; }
+  .notch-right { right: -12px; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    background: var(--sheet-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .meta-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: keep-all;
+    line-height: 1.45;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--forest-deep);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease, transform 0.12s ease;
+  }
+
+  .copy-btn:active {
+    transform: scale(0.96);
+    background: var(--sheet-subtle);
+  }
+
+  .copy-btn.copied {
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    border-color: var(--badge-bg);
+  }
+
+  .programs-section {
+    margin-top: 26px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--forest-deep);
+  }
+
+  .section-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .program-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 5px;
+    background: var(--sheet-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .program-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .program-tab[aria-selected="true"] {
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    box-shadow: 0 4px 12px rgba(24, 39, 27, 0.18);
+  }
+
+  .program-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .program-card {
+    background: var(--sheet-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .program-card.hidden-mobile {
+    display: none;
+  }
+
+  .program-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .program-en {
+    font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+  }
+
+  .program-ko {
+    margin: 0;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--forest-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .program-badge {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    white-space: nowrap;
+  }
+
+  .program-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .price-table {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .price-head,
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-head {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .price-head span:first-child {
+    text-align: left;
+  }
+
+  .price-row {
+    padding: 10px 10px;
+    border-radius: 10px;
+    background: var(--sheet-subtle);
+    font-size: 13px;
+  }
+
+  .price-row.included {
+    background: rgba(181, 149, 93, 0.14);
+    border: 1px solid rgba(181, 149, 93, 0.42);
+  }
+
+  .price-course {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .course-min {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .course-min small {
+    font-size: 9px;
+    font-weight: 500;
+    margin-top: 1px;
+    opacity: 0.9;
+  }
+
+  .course-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .course-name {
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .course-tag {
+    font-size: 11px;
+    color: var(--forest);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .price-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .price-num.vip {
+    font-weight: 700;
+    color: var(--forest-deep);
+  }
+
+  .program-benefit {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(36, 57, 41, 0.06);
+    font-size: 13px;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .notice-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--sheet-subtle);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .notice-box strong {
+    color: var(--forest-deep);
+  }
+
+  .cta-wrap {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    border-radius: 14px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px rgba(24, 39, 27, 0.24);
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+
+  .cta-btn:active {
+    transform: scale(0.985);
+    opacity: 0.92;
+  }
+
+  .cta-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .cta-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: rgba(18, 26, 20, 0.94);
+    color: #F7F4EC;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 195, 154, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (min-width: 720px) {
+    .page {
+      padding: 36px 28px calc(48px + env(safe-area-inset-bottom));
+      gap: 20px;
+    }
+
+    .voucher-inner {
+      padding: 40px 38px 34px;
+    }
+
+    .voucher-title {
+      font-size: 32px;
+    }
+
+    .perforation {
+      margin: 0 -38px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .program-tabs {
+      display: none;
+    }
+
+    .program-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .program-card.hidden-mobile {
+      display: flex;
+    }
+
+    .cta-btn {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="folio-top">
+      <span class="validity-pill">~ 27.12.23</span>
+    </header>
+
+    <section class="voucher" aria-label="스파라엘 70분 예약권">
+      <svg class="botanical-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M168 22C132 42 98 78 66 138" stroke="#3D5942" stroke-width="2" stroke-linecap="round"/>
+        <path d="M142 42C120 34 102 44 96 64C116 68 134 60 142 42Z" fill="#3D5942"/>
+        <path d="M118 70C96 62 76 74 70 96C92 98 110 88 118 70Z" fill="#3D5942"/>
+        <path d="M144 68C162 56 180 62 186 80C168 88 152 84 144 68Z" fill="#3D5942"/>
+        <path d="M116 98C136 86 154 94 160 112C140 120 124 114 116 98Z" fill="#3D5942"/>
+        <path d="M90 108C70 102 54 114 48 134C68 136 84 126 90 108Z" fill="#3D5942"/>
+      </svg>
+
+      <div class="voucher-inner">
+        <div class="voucher-head">
+          <h1 class="voucher-title">타깃영업팀 관리 예약권</h1>
+          <p class="voucher-venue">스파라엘 몬드리안호텔점 바이 바디튠 마사지살롱</p>
+        </div>
+
+        <div class="perforation" aria-hidden="true">
+          <span class="notch notch-left"></span>
+          <span class="notch notch-right"></span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">사용기한</span>
+            <span class="meta-value">2027년 12월 23일까지</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">예약자명(예약권)</span>
+            <span class="meta-value" style="user-select: text; -webkit-user-select: text;">‘진윤선’ 등록 예약권</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">위치</span>
+            <div class="venue-brand">
+              <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 3.5C14 3.5 6.5 11.2 6.5 17C6.5 21.14 9.86 24.5 14 24.5C18.14 24.5 21.5 21.14 21.5 17C21.5 11.2 14 3.5 14 3.5Z" stroke="#B5955D" stroke-width="1.7"/>
+                <path d="M14 9.5C14 9.5 10.5 13.7 10.5 16.8C10.5 18.8 12.1 20.5 14 20.5" stroke="#B5955D" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <span class="venue-brand-name">SPA LAEL</span>
+                <span class="venue-brand-sub">BY BODYTUNE · MONDRIAN HOTEL</span>
+              </div>
+            </div>
+            <span class="meta-value" style="user-select: text; -webkit-user-select: text;">서울 용산구 장문로 23 지하1층</span>
+          </div>
+        </div>
+
+        <section class="programs-section" aria-label="관리 프로그램 안내">
+          <div class="section-head">
+            <h2 class="section-title">선택 가능 프로그램</h2>
+            <span class="section-note">두 가지 중 1가지 (70분)</span>
+          </div>
+
+          <div class="program-tabs" role="tablist" aria-label="프로그램 전환">
+            <button type="button" role="tab" id="tab-aroma" aria-selected="true" aria-controls="card-aroma" class="program-tab" data-target="aroma">
+              아로마오일
+            </button>
+            <button type="button" role="tab" id="tab-deep" aria-selected="false" aria-controls="card-deep" class="program-tab" data-target="deep">
+              지압수기
+            </button>
+          </div>
+
+          <div class="program-grid">
+            <article class="program-card" id="card-aroma" data-program="aroma">
+              <div class="program-header">
+                <span class="program-en">AROMA OIL therapy</span>
+                <h3 class="program-ko">
+                  <span>아로마오일</span>
+                  <span class="program-badge">예약권 70분</span>
+                </h3>
+              </div>
+
+              <p class="program-desc">
+                항산화 효과가 있는 유기농 포뮬라 오일로 뭉친 잔근육까지 풀어주는 수기 테라피
+              </p>
+
+              <div class="price-table" aria-label="아로마오일 가격표">
+                <div class="price-head">
+                  <span>코스</span>
+                  <span>정상가</span>
+                </div>
+                <div class="price-row included">
+                  <div class="price-course">
+                    <span class="course-min">70<small>min</small></span>
+                    <div class="course-text">
+                      <span class="course-name">back side</span>
+                      <span class="course-tag">예약권 이용 가능</span>
+                    </div>
+                  </div>
+                  <span class="price-num vip">140,000원</span>
+                </div>
+              </div>
+
+              <p class="program-benefit">
+                근육 긴장완화, 스트레스 해소 및 피부 탄력 향상에 도움을 줍니다
+              </p>
+            </article>
+
+            <article class="program-card hidden-mobile" id="card-deep" data-program="deep">
+              <div class="program-header">
+                <span class="program-en">DEEP TISSUE therapy</span>
+                <h3 class="program-ko">
+                  <span>지압수기</span>
+                  <span class="program-badge">예약권 70분</span>
+                </h3>
+              </div>
+
+              <p class="program-desc">
+                주요 질병에 대한 반응점이기도 한 신체 내부의 장기로 연결되는 주요 경혈을 따라 근육 깊숙히 막힌 기혈을 풀어주는 수기 테라피
+              </p>
+
+              <div class="price-table" aria-label="지압수기 가격표">
+                <div class="price-head">
+                  <span>코스</span>
+                  <span>정상가</span>
+                </div>
+                <div class="price-row included">
+                  <div class="price-course">
+                    <span class="course-min">70<small>min</small></span>
+                    <div class="course-text">
+                      <span class="course-name">back side</span>
+                      <span class="course-tag">예약권 이용 가능</span>
+                    </div>
+                  </div>
+                  <span class="price-num vip">140,000원</span>
+                </div>
+              </div>
+
+              <p class="program-benefit">
+                만성 피로회복과 세포의 영양공급에 도움을 줍니다
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <div class="notice-box">
+          <strong>예약방법</strong> · 아래 예약하기 버튼으로 스파라엘 네이버지도 페이지에 접속한 뒤, 예약 시 <strong>‘진윤선’으로 등록된 예약권</strong> 활용을 요청해 주세요.
+        </div>
+
+        <div class="cta-wrap">
+          <a class="cta-btn" href="https://naver.me/G4d2hiwf" target="_blank" rel="noopener noreferrer">
+            <span>예약하기</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15L15 5M15 5H8M15 5V12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="cta-hint">버튼을 누르면 스파라엘 몬드리안호텔점 네이버지도로 이동합니다</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.program-tab');
+      var cards = document.querySelectorAll('.program-card');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-target');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          cards.forEach(function (c) {
+            if (c.getAttribute('data-program') === target) {
+              c.classList.remove('hidden-mobile');
+            } else {
+              c.classList.add('hidden-mobile');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
